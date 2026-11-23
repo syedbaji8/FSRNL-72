@@ -1,3 +1,4 @@
+import { invalidateCache } from "../../middleware/cache.middle.js";
 import ApiError from "../../utils/ApiError.utils.js";
 import asyncHandler from "../../utils/asyncHandler.utils.js";
 import Kitchen from "../../models/kitchen.model.js";
@@ -40,6 +41,7 @@ const createKitchen = asyncHandler(async (req, res) => {
   }
   const kitchen = new Kitchen(kitchenData);
   await kitchen.save();
+  await invalidateCache("cache:/api/kitchen*");
 
   res.status(201).json({
     message: "kitche created successfuly",

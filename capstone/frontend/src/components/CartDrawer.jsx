@@ -1,13 +1,16 @@
-// Cart state is not wired yet. Pass items and handlers from Redux.
+import { useSelector } from "react-redux";
+import { selectDeliveryFee } from "../store/cartSlice";
 export default function CartDrawer({
   open,
   items = [],
   onClose,
   onChangeQty = () => {},
   onClear = () => {},
+  onCheckout = () => {},
 }) {
+  const fee = useSelector(selectDeliveryFee);
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const delivery = items.length ? 30 : 0;
+  const delivery = items.length ? fee : 0;
 
   return (
     <>
@@ -51,7 +54,7 @@ export default function CartDrawer({
             <div className="flex justify-between text-stone-600"><span>Subtotal</span><span>₹{subtotal}</span></div>
             <div className="flex justify-between text-stone-600"><span>Delivery</span><span>₹{delivery}</span></div>
             <div className="flex justify-between text-lg font-extrabold"><span>Total</span><span>₹{subtotal + delivery}</span></div>
-            <button className="mt-3 w-full rounded-xl bg-brand-600 py-3 font-bold text-white hover:bg-brand-700">Checkout</button>
+            <button onClick={onCheckout} className="mt-3 w-full rounded-xl bg-brand-600 py-3 font-bold text-white hover:bg-brand-700">Checkout</button>
             <button onClick={onClear} className="w-full text-sm text-stone-500 hover:text-red-600">Clear cart</button>
           </div>
         )}

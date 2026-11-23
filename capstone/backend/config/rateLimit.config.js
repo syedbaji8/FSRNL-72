@@ -122,7 +122,7 @@ const uploadLimiter = rateLimit({
 const adminReadLimiter = rateLimit({
   ...base,
   windowMs: minutes(15),
-  limit: 30,
+  limit: 200,
   message: buildMessage("Too many requests, please slow down"),
 });
 

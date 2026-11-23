@@ -1,3 +1,4 @@
+import { invalidateCache } from "../../middleware/cache.middle.js";
 import Kitchen from "../../models/kitchen.model.js";
 import Menu from "../../models/menu.model.js";
 import ApiError from "../../utils/ApiError.utils.js";
@@ -33,6 +34,7 @@ const addMenuItem = asyncHandler(async (req, res) => {
 
   const menuItem = new Menu(menuData);
   await menuItem.save();
+  await invalidateCache("cache:/api/kitchen*");
 
   res.status(201).json({
     message: "menu item added successfuly",

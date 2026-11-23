@@ -1,3 +1,4 @@
+import { invalidateCache } from "../../middleware/cache.middle.js";
 import Kitchen from "../../models/kitchen.model.js";
 import Menu from "../../models/menu.model.js";
 import ApiError from "../../utils/ApiError.utils.js";
@@ -43,6 +44,7 @@ const updateMenuItem = asyncHandler(async (req, res) => {
     runValidators: true,
   });
 
+  await invalidateCache("cache:/api/kitchen*");
   res.status(200).json({
     message: "menu item updated successfuly",
     menuItem: updatedMenuItem,

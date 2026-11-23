@@ -1,7 +1,8 @@
 import SectionTitle from "./SectionTitle";
-import { kitchens } from "../data/menu";
+import { useSelector } from "react-redux";
 
 export default function Kitchens({ selected, onSelect }) {
+  const { kitchens, status, error } = useSelector((state) => state.catalog);
   return (
     <section id="kitchens" className="bg-stone-50 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -10,6 +11,10 @@ export default function Kitchens({ selected, onSelect }) {
           title="Popular kitchens near you"
           subtitle="Select a kitchen to see only its dishes in the menu below."
         />
+        {status === "failed" && <p className="text-center text-red-600">Could not load kitchens: {error}</p>}
+        {status === "succeeded" && kitchens.length === 0 && (
+          <p className="text-center text-stone-500">No kitchens are open right now.</p>
+        )}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {kitchens.map((k) => {
             const active = selected === k.name;

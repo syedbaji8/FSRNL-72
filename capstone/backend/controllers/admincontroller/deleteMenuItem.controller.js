@@ -1,3 +1,4 @@
+import { invalidateCache } from "../../middleware/cache.middle.js";
 import Kitchen from "../../models/kitchen.model.js";
 import Menu from "../../models/menu.model.js";
 import ApiError from "../../utils/ApiError.utils.js";
@@ -21,6 +22,7 @@ const deleteMenuItem = asyncHandler(async (req, res) => {
   }
 
   await menuItem.deleteOne();
+  await invalidateCache("cache:/api/kitchen*");
 
   res.status(200).json({
     message: "menu item deleted successfuly",
